@@ -12,4 +12,9 @@ export default defineConfig({
     // nitro/vite builds from this
     server: { entry: "server" },
   },
+  nitro: {
+    // Netlify's configured publish directory is dist/client; nitro's netlify preset
+    // otherwise defaults the client build's public output straight to dist/.
+    output: { publicDir: "dist/client" },
+  },
 });
